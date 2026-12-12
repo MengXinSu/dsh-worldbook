@@ -1,0 +1,54 @@
+{
+  "name": "dsh-worldbook",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Worldbook (lorebook) plugin for DeepSeek Harness: always-on and keyword/regex triggered entries injected into the system prompt, with a web panel and AI tools.",
+  "license": "MIT",
+  "author": "MengXinSu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MengXinSu/dsh-worldbook.git"
+  },
+  "homepage": "https://github.com/MengXinSu/dsh-worldbook#readme",
+  "bugs": {
+    "url": "https://github.com/MengXinSu/dsh-worldbook/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "worldbook",
+    "lorebook",
+    "prompt-engineering",
+    "sillytavern"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/match.test.mjs && node test/host.test.mjs && node test/client-logic.test.mjs && node test/client-flow.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
